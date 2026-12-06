@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحانات الصف الخامس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm school exam booklet, encouraging, clear for a 10-year-old and a parent.
+   IDEA: the printed exam paper, turned into a sheet the child fills in on a phone.
+   PICTURE: the answer sheet itself, with a live score ring that fills on submit.
+   COLOUR and TYPE: one subject colour as solid bands, white paper, red-pen marking; IBM Plex Sans Arabic + Amiri for Quran.
+   LAYOUT: one calm column of question cards, sticky bottom bar with progress and submit. */
+:root{color-scheme:light dark;--c:#1d3a5f;--cd:#132943;
+--bg:light-dark(#eef1f4,#0f1418);--paper:light-dark(#ffffff,#182027);--ink:light-dark(#16202a,#e8edf2);
+--mut:light-dark(#5b6876,#9aa8b5);--line:light-dark(#dde3e9,#2a3540);--soft:light-dark(#f5f7f9,#1e2830);
+--ok:light-dark(#137a43,#4cc58a);--okbg:light-dark(#e6f5ec,#123323);--bad:light-dark(#c4271b,#ff7a6e);--badbg:light-dark(#fdecea,#3a1916)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;padding-bottom:96px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{background:var(--c);color:#fff;padding:28px 0 64px}
+header small{opacity:.85;font-size:14px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:6px 0 8px;text-wrap:balance}
+.meta{font-size:14px;opacity:.9;display:flex;flex-wrap:wrap;gap:6px 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 2px #0000000d}
+.idc{margin-top:-46px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.idc{grid-template-columns:minmax(0,1fr)}}
+label.f{display:block;font-size:14px;color:var(--mut);font-weight:500}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:4px}
+textarea{resize:vertical;min-height:84px}
+input:focus,textarea:focus,select:focus,button:focus-visible,.opt:focus-within{outline:3px solid color-mix(in srgb,var(--c) 45%,transparent);outline-offset:1px;border-color:var(--c)}
+.sec{background:var(--c);color:#fff;border-radius:12px;padding:12px 16px;margin:26px 0 4px;font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec span{font-weight:500;opacity:.9;font-size:15px}
+.qh{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.qn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--cd);color:#fff;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.qt{flex:1}
+.pts{flex:none;font-size:13px;font-weight:500;color:var(--mut);background:var(--soft);border-radius:20px;padding:2px 10px;white-space:nowrap}
+.note{color:var(--mut);font-size:15px;margin:6px 40px 0 0}
+.passage{border-inline-start:5px solid var(--c);background:var(--soft);padding:14px 16px;border-radius:10px;line-height:2}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;background:var(--soft)}
+.opt input{width:20px;height:20px;accent-color:var(--c);flex:none}
+.opt:has(input:checked){border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--paper))}
+.opt b{color:var(--mut);font-weight:500}
+.done .opt{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);text-decoration:line-through}
+.rows{margin-top:12px;display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,200px);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--soft)}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+.row.right{background:var(--okbg)}.row.wrong{background:var(--badbg)}
+.fix{font-size:14px;color:var(--ok);font-weight:700}
+.quran{font-family:Amiri,serif;font-size:21px;line-height:2}
+.fld{margin-top:10px}
+.ans{margin-top:12px;border:1.5px dashed var(--ok);background:var(--okbg);border-radius:10px;padding:10px 14px}
+.ans h4{margin:0 0 2px;font-size:14px;color:var(--ok)}
+.sg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:14px;color:var(--mut)}
+.sg button{min-width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.sg button.on{background:var(--c);border-color:var(--c);color:#fff}
+.mark{font-weight:700;font-size:14px;margin-top:8px}
+.mark.ok{color:var(--ok)}.mark.no{color:var(--bad)}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--paper);border-top:1px solid var(--line);padding:10px 14px;z-index:5}
+.bar .wrap{display:flex;align-items:center;gap:12px}
+.prog{flex:1;font-size:14px;color:var(--mut)}
+.track{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--c);width:0;transition:width .3s}
+.btn{border:0;border-radius:12px;background:var(--c);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:0 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.alt{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}
+.btn.wa{background:#1f8f4e}
+.res{text-align:center;border:2px solid var(--c)}
+.ring{width:170px;height:170px;margin:6px auto 4px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.ring strong{font-size:44px;line-height:1;color:var(--c)}
+.ring em{font-style:normal;color:var(--mut);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.split{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;color:var(--mut);font-size:15px}
+.warn{color:var(--bad);font-size:14px;min-height:1em}
+.modal{position:fixed;inset:0;background:#0008;display:none;place-items:center;z-index:9;padding:16px}
+.modal.on{display:grid}
+.modal .card{max-width:420px;width:100%;text-align:center}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.back{display:inline-block;color:#fff;text-decoration:none;font-size:15px;font-weight:700;margin-bottom:8px;padding:6px 12px;border-radius:20px;background:#ffffff26}
+.back:hover{background:#ffffff40}
+header small{display:block}
+.intro{margin-top:-46px}
+.subs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.subs{grid-template-columns:minmax(0,1fr)}}
+.sub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"d n g" "d s g";gap:2px 12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:14px;padding:18px 16px;color:var(--ink);text-decoration:none;min-height:88px;transition:transform .15s}
+.sub:hover{transform:translateY(-2px)}
+.sub:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.dot{grid-area:d;width:44px;height:44px;border-radius:12px;background:var(--c)}
+.sn{grid-area:n;font-weight:700;font-size:19px}
+.ss{grid-area:s;color:var(--mut);font-size:14px}
+.go{grid-area:g;color:var(--c);font-weight:700;font-size:15px;white-space:nowrap}
+:root[data-theme=dark] .go,.go{filter:none}
+body.home{padding-bottom:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const EX={"science": {"name": "العلوم", "h1": "امتحان العلوم – للصف الخامس", "c": "#0b5c8a", "cd": "#084466", "data": [{"t": "أولًا: الأسئلة الموضوعية (اختيار من متعدد)", "p": 12, "qs": [{"t": "mcq", "q": "الجزء الذي يزوّد الجنين بالغذاء اللازم للنمو في بداية الإنبات هو:", "opts": ["غلاف البذرة", "مخزن الغذاء (الفلقات)", "الندبة", "الساق الأولى"], "a": 1, "pts": 2}, {"t": "mcq", "q": "أيٌّ من العوامل الآتية <u>لا</u> تحتاج إليه البذرة لكي تبدأ في الإنبات؟", "opts": ["الماء", "الدفء", "الضوء", "الهواء"], "a": 2, "pts": 2}, {"t": "mcq", "q": "العضو الذكري في الزهرة الذي يُنتج حبوب اللقاح هو:", "opts": ["السداة", "الكربلة", "السبلة", "البتلة"], "a": 0, "pts": 2}, {"t": "mcq", "q": "تنتشر بذور نبات جوز الهند بعيدًا عن النبات الأم عن طريق:", "opts": ["الرياح", "الماء", "الحيوانات", "الانفجار"], "a": 1, "pts": 2}, {"t": "mcq", "q": "تُسمّى عملية تحوّل المادة من الحالة الغازية إلى الحالة السائلة عند التبريد بـ:", "opts": ["التبخر", "الانصهار", "التكثف", "الغليان"], "a": 2, "pts": 2}, {"t": "mcq", "q": "درجة غليان الماء النقي تساوي:", "opts": ["٠ درجة سيليزية", "٥٠ درجة سيليزية", "٨٠ درجة سيليزية", "١٠٠ درجة سيليزية"], "a": 3, "pts": 2}]}, {"t": "ثانيًا: الوحدة الأولى — استقصاء نمو النبات", "p": 8, "qs": [{"t": "sel", "q": "رتّب مراحل إنبات البذرة الآتية باختيار الرقم من (١) إلى (٤):", "opts": ["١", "٢", "٣", "٤"], "rows": [{"l": "تنمو الساق الأولى إلى أعلى وتظهر الأوراق الأولى.", "a": "٤"}, {"l": "تمتص البذرة الماء وتنتفخ.", "a": "١"}, {"l": "ينمو الجذر الأول إلى أسفل.", "a": "٣"}, {"l": "ينشق غلاف البذرة.", "a": "٢"}], "pts": 4}, {"t": "text", "q": "ما العامل المتغير (المستقل) في هذه التجربة؟", "model": "وجود الماء (القطن المبلل أو الجاف).", "pts": 2, "rows": 2, "note": "أجرى سالم تجربة لدراسة أثر الماء على إنبات البذور؛ فوضع وعاءً به قطن مبلل في غرفة دافئة، ووعاءً آخر به قطن جاف في غرفة دافئة أيضًا."}, {"t": "text", "q": "لماذا أبقى سالم درجة الحرارة متساوية في الوعاءين؟", "model": "لضمان أن يكون الاختبار عادلًا (تغيير عامل واحد فقط وهو الماء).", "pts": 2, "rows": 2}]}, {"t": "ثالثًا: الوحدة الثانية — دورة حياة النباتات الزهرية", "p": 10, "qs": [{"t": "text", "q": "قارن بين الأزهار التي تُلقَّح بالحشرات والأزهار التي تُلقَّح بالرياح من حيث:", "model": "<b>البتلات والرائحة:</b> الحشرات: بتلات كبيرة ملونة ذات رائحة ورحيق — الرياح: بتلات صغيرة باهتة بلا رائحة أو رحيق.<br><b>حبوب اللقاح:</b> الحشرات: حبوب لقاح خشنة أو لزجة — الرياح: حبوب لقاح خفيفة جافة وبكميات كبيرة.", "pts": 4, "rows": 1, "fields": ["البتلات والرائحة – أزهار تُلقَّح بالحشرات", "البتلات والرائحة – أزهار تُلقَّح بالرياح", "حبوب اللقاح – أزهار تُلقَّح بالحشرات", "حبوب اللقاح – أزهار تُلقَّح بالرياح"]}, {"t": "text", "q": "ماذا يحدث لكلٍّ من المبيض والبويضة بعد عملية الإخصاب في الزهرة؟", "model": "المبيض يتحول إلى <b>ثمرة</b>، والبويضة تتحول إلى <b>بذرة</b>.", "pts": 2, "rows": 1, "fields": ["يتحول المبيض إلى:", "وتتحول البويضة إلى:"]}, {"t": "text", "q": "فسّر علميًا: وجود خطاطيف أو أشواك صغيرة على بذور نبات الأرقطيون.", "model": "لكي تلتصق بفراء الحيوانات أو ملابس الإنسان، فتنتشر بعيدًا عن النبات الأم.", "pts": 4, "rows": 2}]}, {"t": "رابعًا: الوحدة الثالثة — حالات المادة (التبخر والتكثف)", "p": 10, "qs": [{"t": "text", "q": "نشرت فاطمة ملابس مبللة في يوم مشمس عاصف، فجفّت بسرعة أكبر من يوم غائم ساكن. اذكر عاملين ساعدا على زيادة سرعة التبخر.", "model": "١) ارتفاع درجة الحرارة (الشمس).<br>٢) زيادة سرعة الرياح (الهواء المتحرك).", "pts": 4, "rows": 2}, {"t": "text", "q": "فسّر سبب تكوّن قطرات من الماء على السطح الخارجي لكأس به ماء مثلّج.", "model": "لأن بخار الماء الموجود في الهواء يلامس سطح الكأس البارد فيفقد حرارة ويتكثف متحولًا إلى قطرات ماء سائلة.", "pts": 3, "rows": 2}, {"t": "text", "q": "كيف يمكننا استرجاع الملح المذاب من محلول الماء والملح؟", "model": "عن طريق <b>تبخير الماء</b>: ترك المحلول في مكان دافئ أو تسخينه حتى يتبخر الماء ويبقى الملح.", "pts": 3, "rows": 2}]}]}, "islamic": {"name": "التربية الإسلامية", "h1": "امتحان التربية الإسلامية – للصف الخامس", "c": "#11573c", "cd": "#0b3f2b", "data": [{"t": "أولًا: المحفوظات (القرآن الكريم والحديث الشريف)", "p": 12, "qs": [{"t": "text", "q": "قال الله تعالى في سورة المطففين: <span class=\"quran\">﴿وَيْلٌ لِّلْمُطَفِّفِينَ ... لِرَبِّ الْعَالَمِينَ﴾</span>", "model": "﴿الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ ۝ وَإِذَا كَالُوهُمْ أَو وَّزَنُوهُمْ يُخْسِرُونَ ۝ أَلَا يَظُنُّ أُولَٰئِكَ أَنَّهُم مَّبْعُوثُونَ ۝ لِيَوْمٍ عَظِيمٍ ۝ يَوْمَ يَقُومُ النَّاسُ لِرَبِّ الْعَالَمِينَ﴾", "pts": 4, "rows": 4, "note": "أكمل كتابة الآيات الكريمة مع الضبط الصحيح.", "qr": true}, {"t": "text", "q": "قال الله تعالى في سورة الانفطار: <span class=\"quran\">﴿إِذَا السَّمَاءُ انفَطَرَتْ ... مَّا قَدَّمَتْ وَأَخَّرَتْ﴾</span>", "model": "﴿وَإِذَا الْكَوَاكِبُ انتَثَرَتْ ۝ وَإِذَا الْبِحَارُ فُجِّرَتْ ۝ وَإِذَا الْقُبُورُ بُعْثِرَتْ ۝ عَلِمَتْ نَفْسٌ مَّا قَدَّمَتْ وَأَخَّرَتْ﴾", "pts": 4, "rows": 4, "qr": true}, {"t": "text", "q": "أكمل الحديث النبوي الشريف: قال رسول الله ﷺ: «خَيْرُكُمْ مَنْ ...» (رواه البخاري).", "model": "«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»", "pts": 4, "rows": 2, "qr": true}]}, {"t": "ثانيًا: أحكام التلاوة والتجويد", "p": 8, "qs": [{"t": "text", "q": "عرّف القلقلة اصطلاحًا، واذكر حروفها الخمسة.", "model": "<b>القلقلة:</b> اضطراب الصوت عند النطق بالحرف الساكن حتى يُسمع له نبرة قوية.<br><b>حروفها:</b> ق، ط، ب، ج، د — مجموعة في «قُطْبُ جَدٍ».", "pts": 3, "rows": 2, "fields": ["التعريف:", "حروفها:"]}, {"t": "sel", "q": "حدّد الحكم التجويدي في الكلمات القرآنية الآتية:", "opts": ["قلقلة", "إظهار حلقي", "إدغام بغنة", "إدغام بغير غنة"], "rows": [{"l": "<span class=\"quran\">﴿مَنْ آمَنَ﴾</span> — النون الساكنة بعدها (ء)", "a": "إظهار حلقي"}, {"l": "<span class=\"quran\">﴿مِن رَّبِّهِمْ﴾</span> — النون الساكنة بعدها (ر)", "a": "إدغام بغير غنة"}, {"l": "<span class=\"quran\">﴿يَدْخُلُونَ﴾</span> — حرف الدال الساكن", "a": "قلقلة"}, {"l": "<span class=\"quran\">﴿مَن يَقُولُ﴾</span> — النون الساكنة بعدها (ي)", "a": "إدغام بغنة"}], "pts": 5}]}, {"t": "ثالثًا: العقيدة الإسلامية والفقه الإسلامي", "p": 12, "qs": [{"t": "mcq", "q": "الكتاب السماوي الذي أُنزل على سيدنا داود عليه السلام هو:", "opts": ["التوراة", "الإنجيل", "الزبور", "الصحف"], "a": 2, "pts": 2}, {"t": "mcq", "q": "اسم الله تعالى الذي يدل على إحاطته بجميع الأصوات في السر والعلن هو:", "opts": ["البصير", "السميع", "الخالق", "الرازق"], "a": 1, "pts": 2}, {"t": "mcq", "q": "تفضل صلاة الجماعة على صلاة الفرد بـ:", "opts": ["سبع درجات", "عشر درجات", "خمس وعشرين درجة", "سبع وعشرين درجة"], "a": 3, "pts": 2}, {"t": "text", "q": "ما معنى سجود السهو؟ واذكر سببين من أسبابه.", "model": "<b>سجود السهو:</b> سجدتان يسجدهما المصلي في آخر صلاته لجبر الخلل الواقع فيها بسبب النسيان.<br><b>من أسبابه:</b> الزيادة سهوًا، النقصان سهوًا، الشك في عدد الركعات.", "pts": 4, "rows": 3}, {"t": "text", "q": "اذكر شرطين من شروط صحة الصلاة.", "model": "من شروط صحة الصلاة: الطهارة من الحدث، طهارة البدن والثوب والمكان، دخول الوقت، ستر العورة، استقبال القبلة، النية.", "pts": 2, "rows": 2}]}, {"t": "رابعًا: السيرة النبوية والقيم الإسلامية", "p": 8, "qs": [{"t": "text", "q": "علّل: اختيار النبي ﷺ أرض الحبشة لهجرة المسلمين الأوائل إليها.", "model": "لأن فيها ملكًا عادلًا هو النجاشي لا يُظلم عنده أحد.", "pts": 3, "rows": 2}, {"t": "text", "q": "من هو الصحابي الجليل الذي تكلّم باسم المسلمين أمام ملك الحبشة النجاشي؟", "model": "الصحابي الجليل <b>جعفر بن أبي طالب</b> رضي الله عنه.", "pts": 2, "rows": 1}, {"t": "text", "q": "لماذا سُمّي العام العاشر من البعثة النبوية بـ«عام الحزن»؟", "model": "لوفاة السيدة <b>خديجة بنت خويلد</b> رضي الله عنها (زوجة النبي ﷺ) ووفاة عمه <b>أبي طالب</b> الذي كان يدافع عنه.", "pts": 3, "rows": 2}]}]}, "social": {"name": "الدراسات الاجتماعية", "h1": "امتحان الدراسات الاجتماعية – للصف الخامس", "c": "#8a4b0f", "cd": "#6a390b", "data": [{"t": "أولًا: الأسئلة الموضوعية (اختيار من متعدد)", "p": 12, "qs": [{"t": "mcq", "q": "العنصر الذي يفسّر مدلول الرموز والألوان المستخدمة داخل الخريطة هو:", "opts": ["إطار الخريطة", "مفتاح الخريطة", "عنوان الخريطة", "مقياس الرسم"], "a": 1, "pts": 2}, {"t": "mcq", "q": "الجهاز المستخدم لقياس سرعة الرياح يُسمّى:", "opts": ["الترمومتر", "الباروميتر", "الأنيموميتر", "مقياس المطر"], "a": 2, "pts": 2}, {"t": "mcq", "q": "الصحابي الذي أرسله الرسول ﷺ برسالة إلى ملكي عُمان يدعوهما إلى الإسلام هو:", "opts": ["مازن بن غضوبة", "عمرو بن العاص", "كعب بن سور", "أبو بكر الصديق"], "a": 1, "pts": 2}, {"t": "mcq", "q": "أول مسجد بُني في عُمان وأسسه الصحابي مازن بن غضوبة في ولاية سمائل هو مسجد:", "opts": ["المضمار", "الشواذنة", "الخور", "بهلاء"], "a": 0, "pts": 2}, {"t": "mcq", "q": "حالة الجو في مكان معيّن خلال فترة زمنية قصيرة (يوم أو عدة أيام) تُعرف بـ:", "opts": ["المناخ", "الغلاف الجوي", "الطقس", "مقياس الرسم"], "a": 2, "pts": 2}, {"t": "mcq", "q": "أيٌّ مما يأتي يُعدّ من الممتلكات الخاصة؟", "opts": ["المدرسة الحكومية", "المستشفى", "الحديقة العامة", "منزل الأسرة"], "a": 3, "pts": 2}]}, {"t": "ثانيًا: الوحدة الأولى — الأرض (الخرائط والغلاف الجوي)", "p": 10, "qs": [{"t": "text", "q": "عرّف المصطلحات الجغرافية الآتية:", "model": "<b>الخريطة:</b> رسم مصغّر لسطح الأرض أو جزء منه على لوحة مستوية باستخدام رموز وألوان ومقياس رسم محدد.<br><b>مقياس الرسم:</b> النسبة بين البعد على الخريطة وما يقابله على الطبيعة.", "pts": 4, "rows": 2, "fields": ["الخريطة:", "مقياس الرسم:"]}, {"t": "text", "q": "اذكر اثنتين من فوائد الغلاف الجوي للكرة الأرضية والكائنات الحية.", "model": "يمد الكائنات الحية بالأكسجين، يحمي الأرض من الأشعة الضارة والنيازك، ينظم درجات الحرارة.", "pts": 4, "rows": 3}, {"t": "sel", "q": "أكمل الجدول باختيار الجهاز المناسب لقياس كل عنصر من عناصر الطقس:", "opts": ["الترمومتر", "الباروميتر", "الأنيموميتر", "مقياس المطر"], "rows": [{"l": "درجة الحرارة", "a": "الترمومتر"}, {"l": "الضغط الجوي", "a": "الباروميتر"}, {"l": "كمية الأمطار", "a": "مقياس المطر"}], "pts": 2}]}, {"t": "ثالثًا: الوحدة الثانية — عُمان في عصر النبوة والخلفاء الراشدين", "p": 10, "qs": [{"t": "text", "q": "من هما ملكا عُمان اللذان استقبلا رسالة النبي ﷺ وأعلنا إسلامهما؟", "model": "<b>جيفر وعبد</b> ابنا الجلندى.", "pts": 2, "rows": 1}, {"t": "text", "q": "بِمَ تفسّر: دعاء النبي ﷺ لأهل عُمان بالخير والبركة وثناءه عليهم؟", "model": "لاستجابتهم السريعة لدعوة الإسلام طواعيةً دون قتال، وحسن استقبالهم لمبعوث النبي ﷺ.", "pts": 3, "rows": 3}, {"t": "text", "q": "اذكر اثنين من أدوار العُمانيين في عصر الخلفاء الراشدين.", "model": "الثبات على الإسلام والقضاء على حركات الردة في عهد أبي بكر الصديق، والمشاركة في الفتوحات الإسلامية (مثل فتح بلاد فارس والعراق).", "pts": 5, "rows": 3}]}, {"t": "رابعًا: الوحدة الثالثة — المواطنة", "p": 8, "qs": [{"t": "sel", "q": "صنّف العبارات الآتية إلى (حقوق المواطن) أو (واجبات المواطن):", "opts": ["حق من حقوق المواطن", "واجب من واجبات المواطن"], "rows": [{"l": "التعليم المجاني", "a": "حق من حقوق المواطن"}, {"l": "المحافظة على الممتلكات العامة", "a": "واجب من واجبات المواطن"}, {"l": "الرعاية الصحية", "a": "حق من حقوق المواطن"}, {"l": "احترام القوانين والأنظمة", "a": "واجب من واجبات المواطن"}], "pts": 4}, {"t": "text", "q": "كيف تحافظ على الممتلكات العامة في مدرستك وولايتك؟ (اذكر سلوكين)", "model": "مثل: عدم الكتابة على الجدران أو إتلاف المقاعد، ترشيد استهلاك الماء والكهرباء، الحفاظ على نظافة الحدائق والشواطئ.", "pts": 4, "rows": 3}]}]}, "arabic": {"name": "اللغة العربية", "h1": "امتحان اللغة العربية – للصف الخامس", "c": "#1d3a5f", "cd": "#132943", "data": [{"t": "أولًا: النصوص القرائية والمحفوظات", "p": 12, "qs": [{"t": "text", "q": "من قصيدة «عُمان في سجل الدهر»: اكتب بيتين من المقطع الأول أو الثاني المقرر حفظه.", "model": "تُمنح الدرجة على كتابة بيتين من الأبيات المقررة حفظها كتابةً صحيحة مع ضبط أواخر الكلمات بالشكل.", "pts": 3, "rows": 3, "note": "أكمل الأبيات الآتية كتابةً بالشكل الصحيح مع الضبط."}, {"t": "text", "q": "من قصيدة «سرُّ الوجود»: اكتب بيتين متتاليين من المقطع الأول المقرر حفظه.", "model": "تُمنح الدرجة على كتابة بيتين متتاليين من المقطع المقرر كتابةً صحيحة مع ضبط أواخر الكلمات بالشكل.", "pts": 3, "rows": 3}, {"t": "passage", "text": "<b>اقرأ الفقرة الآتية بعناية، ثم أجب عن الأسئلة التي تليها:</b><br>«في صباحٍ مشرقٍ، خرجَ الفلاحُ إلى مزرعتِهِ حاملًا فأسَهُ وبذورَهُ، وهو يردّدُ أغنيةَ العملِ بسعادةٍ. تعاونَ مع أبنائِهِ في تنظيفِ الساقيةِ، وزرعوا شتلاتٍ خضراءَ لتبقى الأرضُ معطاءً. وعند الظهيرةِ، جلسوا تحت ظلِّ شجرةٍ وارفةٍ، وتبادلوا أطرافَ الحديثِ عن أهميةِ الصبرِ والإتقانِ في كلِّ عملٍ.»"}, {"t": "mcq", "q": "الفكرة العامة للفقرة السابقة هي:", "opts": ["جمال البحر في الصباح.", "التعاون والعمل والإتقان في المزرعة.", "رحلة سياحية إلى الجبال."], "a": 1, "pts": 2}, {"t": "text", "q": "ما القيمة التي حرص الفلاح وأبناؤه على ترسيخها في الفقرة؟", "model": "التعاون والعمل والصبر والإتقان في العمل.", "pts": 2, "rows": 1}, {"t": "short", "q": "استخرج من الفقرة كلمة بمعنى «كثيرة الظل والامتداد».", "a": ["وارفة", "وارفةٍ"], "pts": 2}]}, {"t": "ثانيًا: القواعد النحوية", "p": 14, "qs": [{"t": "sel", "q": "صنّف الكلمات الآتية إلى معربة أو مبنية:", "opts": ["معربة", "مبنية"], "rows": [{"l": "هذا", "a": "مبنية"}, {"l": "المدرسةُ", "a": "معربة"}, {"l": "التي", "a": "مبنية"}, {"l": "التلميذُ", "a": "معربة"}], "pts": 4}, {"t": "text", "q": "أعرب ما تحته خط في الجملتين الآتيتين إعرابًا تامًا:", "model": "<b>العلمُ:</b> مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة على آخره.<br><b>الفلاحُ:</b> فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره.", "pts": 4, "rows": 2, "fields": ["<u>العلمُ</u> نورٌ. — العلمُ:", "زرعَ <u>الفلاحُ</u> شجرةً. — الفلاحُ:"]}, {"t": "text", "q": "أكمل الجمل الآتية بالمطلوب بين القوسين مع الضبط بالشكل:", "model": "الشمسُ ساطعةٌ — قرأَ خالدٌ القصةَ — سافرَ المسافرُ إلى صلالةَ — شرحَ المعلمُ الدرسَ (أو أي إجابة صحيحة مماثلة مضبوطة).", "pts": 4, "rows": 1, "fields": ["........ ساطعةٌ. (مبتدأ مرفوع)", "قرأَ خالدٌ ........ (مفعول به منصوب)", "سافرَ المسافرُ ........ (شبه جملة: حرف جر + اسم مجرور)", "........ المعلمُ الدرسَ. (فعل ماضٍ)"]}, {"t": "text", "q": "حوّل الجملة الفعلية الآتية إلى جملة اسمية: «أشرقتِ الشمسُ.»", "model": "<b>الشمسُ أشرقتْ.</b>", "pts": 2, "rows": 1}]}, {"t": "ثالثًا: الإملاء وعلامات الترقيم", "p": 8, "qs": [{"t": "sel", "q": "بيّن نوع الهمزة في الكلمات الآتية:", "opts": ["همزة قطع", "همزة وصل"], "rows": [{"l": "أحمدُ", "a": "همزة قطع"}, {"l": "الكتابُ", "a": "همزة وصل"}, {"l": "اكتبْ", "a": "همزة وصل"}], "pts": 3}, {"t": "text", "q": "صحّح الخطأ الإملائي في الجملة الأولى، وبيّن سبب كتابة همزة «ابن» في الجملتين:<br>• عمرُ <b>ابنُ</b> الخطابِ خليفةٌ عادلٌ.<br>• <b>ابنُ</b> سينا عالمٌ مشهورٌ.", "model": "<b>التصويب:</b> عمرُ بنُ الخطابِ.<br><b>السبب (١):</b> حُذفت الألف لأنها وقعت بين علمين ثانيهما أب للأول ولم تقع أول السطر.<br><b>السبب (٢):</b> ثبتت الألف في «ابن سينا» لأنها جاءت في أول الجملة ولم تقع بين علمين.", "pts": 3, "rows": 1, "fields": ["التصويب:", "سبب الحذف في الجملة الأولى:", "سبب الإثبات في الجملة الثانية:"]}, {"t": "sel", "q": "ضع علامة الترقيم المناسبة في مكانها الصحيح:<br>اجتهدَ الطالبُ (١) وذاكرَ دروسَهُ (٢) فنجحَ بتفوّقٍ.", "opts": ["، (فاصلة)", ". (نقطة)", "؟ (علامة استفهام)", "! (علامة تعجب)"], "rows": [{"l": "الموضع (١)", "a": "، (فاصلة)"}, {"l": "الموضع (٢)", "a": "، (فاصلة)"}], "pts": 2}]}, {"t": "رابعًا: التعبير الكتابي", "p": 6, "qs": [{"t": "text", "q": "اكتب فقرة قصيرة (من 4 إلى 5 أسطر) تتحدث فيها عن «مهنة تحبها أو عمل مفيد قمت به»، مراعيًا تسلسل الأفكار وسلامة الإملاء وتوظيف علامات الترقيم المناسبة.", "model": "توزَّع الدرجات على: وضوح الفكرة وترابط الجمل (3 درجات)، وسلامة الإملاء والترقيم (3 درجات).", "pts": 6, "rows": 7}]}]}};
+const app=document.getElementById('app');
+const stat=k=>{try{const s=JSON.parse(localStorage.getItem('exam5-'+k));if(!s)return 'لم يبدأ بعد';if(s.done)return 'تم التسليم ✓';return 'جارٍ الحل…'}catch(e){return 'لم يبدأ بعد'}};
+const root=document.documentElement;
+function start(k){const E=EX[k];root.style.setProperty('--c',E.c);root.style.setProperty('--cd',E.cd);document.title='امتحان '+E.name+' – الصف الخامس';
+app.innerHTML=`<header><div class="wrap">
+<a class="back" href="#">→ كل المواد</a><small>نموذج امتحان تجريبي · الفصل الدراسي الأول</small>
+<h1>${E.h1}</h1>
+<div class="meta"><span>الزمن المقترح: ساعة ونصف</span><span>الدرجة الكلية: 40</span><span>أجب عن جميع الأسئلة</span></div>
+</div></header>
+<main class="wrap">
+<div class="card idc">
+<div><label class="f" for="nm">اسم الطالب/ة</label><input type="text" id="nm" autocomplete="name" placeholder="اكتب اسمك هنا"></div>
+<div><label class="f" for="cl">الصف</label><input type="text" id="cl" placeholder="الخامس / ١"></div>
+</div>
+<div id="result"></div>
+<form id="exam" novalidate></form>
+<footer>بعد التسليم تظهر الإجابات النموذجية. أسئلة الاختيار والتصنيف تُصحَّح تلقائيًا، والأسئلة المقالية يقيّمها ولي الأمر أو المعلم بالضغط على الدرجة.</footer>
+</main>
+<div class="bar"><div class="wrap">
+<div class="prog"><span id="pt">أُجيب عن 0 من 0</span><div class="track"><i id="pb"></i></div></div>
+<button class="btn" id="sub" type="button">تسليم الإجابات</button>
+</div></div>
+<div class="modal" id="mdl"><div class="card">
+<p id="mtx" style="margin-top:0"></p>
+<div class="acts"><button class="btn" id="myes" type="button">نعم، سلّم</button><button class="btn alt" id="mno" type="button">رجوع</button></div>
+</div></div>
+`;
+const SUBJ={id:k,name:E.name};const D=JSON.parse(JSON.stringify(E.data));
+const KEY='exam5-'+SUBJ.id;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ar=n=>String(Math.round(n*100)/100);
+const L='أبجدهوز';
+let st={a:{},self:{},done:false,nm:'',cl:''};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const Q=[];let n=0;
+D.forEach((s,si)=>s.qs.forEach((q,qi)=>{if(q.t!=='passage'){q.id='q'+si+'_'+qi;q.n=++n;Q.push(q)}}));
+const opts=q=>q.opts.map((o,i)=>`<label class="opt" data-i="${i}"><input type="radio" name="${q.id}" value="${i}"><b>${L[i]})</b> <span>${esc(o)}</span></label>`).join('');
+const head=q=>`<div class="qh"><span class="qn">${q.n}</span><span class="qt">${q.q}</span><span class="pts">${ar(q.pts)} ${q.pts>2&&q.pts<11?'درجات':'درجة'}</span></div>${q.note?`<div class="note">${q.note}</div>`:''}`;
+function body(q){
+ if(q.t==='mcq')return `<div class="opts">${opts(q)}</div>`;
+ if(q.t==='sel'){const o=q.opts.map(x=>`<option>${esc(x)}</option>`).join('');
+  return `<div class="rows">${q.rows.map((r,i)=>`<div class="row" data-i="${i}"><div>${r.l}</div><div><select name="${q.id}_${i}" aria-label="${esc(r.l.replace(/<[^>]+>/g,''))}"><option value="">اختر…</option>${o}</select><div class="fix"></div></div></div>`).join('')}</div>`}
+ if(q.t==='short')return `<div class="fld"><input type="text" name="${q.id}" placeholder="اكتب الكلمة"></div>`;
+ const f=q.fields||[''];
+ return f.map((l,i)=>`<div class="fld">${l?`<label class="f" for="${q.id}_${i}">${l}</label>`:''}<textarea id="${q.id}_${i}" name="${q.id}_${i}" rows="${q.rows||2}" ${l?'':'aria-label="الإجابة"'} placeholder="اكتب إجابتك…"></textarea></div>`).join('')}
+$('#exam').innerHTML=D.map((s,si)=>`<div class="sec">${s.t}<span>${s.p} درجة</span></div>`+s.qs.map(q=>q.t==='passage'?`<div class="card passage">${q.text}</div>`:`<div class="card" id="${q.id}">${head(q)}${body(q)}<div class="fb"></div></div>`).join('')).join('');
+const F=$('#exam');
+function read(){Q.forEach(q=>{
+ if(q.t==='mcq'){const c=F.querySelector(`input[name=${q.id}]:checked`);st.a[q.id]=c?+c.value:null}
+ else if(q.t==='sel')st.a[q.id]=q.rows.map((r,i)=>F.elements[q.id+'_'+i].value);
+ else if(q.t==='short')st.a[q.id]=F.elements[q.id].value;
+ else st.a[q.id]=(q.fields||['']).map((x,i)=>F.elements[q.id+'_'+i].value)});
+ st.nm=$('#nm').value;st.cl=$('#cl').value}
+function fill(){Q.forEach(q=>{const v=st.a[q.id];if(v==null)return;
+ if(q.t==='mcq'){const c=F.querySelector(`input[name=${q.id}][value="${v}"]`);if(c)c.checked=true}
+ else if(q.t==='sel')v.forEach((x,i)=>F.elements[q.id+'_'+i].value=x);
+ else if(q.t==='short')F.elements[q.id].value=v;
+ else v.forEach((x,i)=>{const e=F.elements[q.id+'_'+i];if(e)e.value=x})});
+ $('#nm').value=st.nm||'';$('#cl').value=st.cl||''}
+const answered=q=>{const v=st.a[q.id];if(v==null)return false;if(q.t==='mcq')return true;if(Array.isArray(v))return v.every(x=>String(x).trim());return String(v).trim()!==''};
+function prog(){const k=Q.filter(answered).length;$('#pt').textContent=`أُجيب عن ${k} من ${Q.length} سؤالًا`;$('#pb').style.width=(k/Q.length*100)+'%'}
+const norm=s=>String(s).replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/\s+/g,'').trim();
+function auto(q){const v=st.a[q.id];
+ if(q.t==='mcq')return v===q.a?q.pts:0;
+ if(q.t==='sel'){const per=q.pts/q.rows.length;return q.rows.reduce((t,r,i)=>t+((v&&v[i]===r.a)?per:0),0)}
+ if(q.t==='short')return q.a.some(x=>norm(x)===norm(v||''))?q.pts:0;
+ return null}
+function totals(){let a=0,am=0,s=0,sm=0,pend=0;Q.forEach(q=>{const r=auto(q);if(r!==null){a+=r;am+=q.pts}else{sm+=q.pts;if(st.self[q.id]==null)pend++;else s+=st.self[q.id]}});return{a,am,s,sm,pend,t:a+s}}
+function mark(){F.classList.add('done');F.querySelectorAll('input,select,textarea').forEach(e=>e.disabled=true);$('#nm').disabled=$('#cl').disabled=true;
+ Q.forEach(q=>{const c=document.getElementById(q.id),fb=c.querySelector('.fb'),v=st.a[q.id];
+  if(q.t==='mcq'){c.querySelectorAll('.opt').forEach(o=>{const i=+o.dataset.i;if(i===q.a)o.classList.add('right');else if(i===v)o.classList.add('wrong')});
+   fb.innerHTML=v===q.a?`<div class="mark ok">✓ إجابة صحيحة (+${ar(q.pts)})</div>`:`<div class="mark no">✗ ${v==null?'لم تتم الإجابة. ':''}الإجابة الصحيحة: ${esc(q.opts[q.a])}</div>`}
+  else if(q.t==='sel'){c.querySelectorAll('.row').forEach(r=>{const i=+r.dataset.i,ok=v&&v[i]===q.rows[i].a;r.classList.add(ok?'right':'wrong');if(!ok)r.querySelector('.fix').textContent='الصحيح: '+q.rows[i].a});
+   fb.innerHTML=`<div class="mark ${auto(q)===q.pts?'ok':'no'}">الدرجة: ${ar(auto(q))} من ${ar(q.pts)}</div>`}
+  else if(q.t==='short'){const ok=auto(q)>0;fb.innerHTML=`<div class="mark ${ok?'ok':'no'}">${ok?'✓ إجابة صحيحة':'✗ الإجابة الصحيحة: '+esc(q.a[0])}</div>`}
+  else{let b='';for(let i=0;i<=q.pts;i++)b+=`<button type="button" data-q="${q.id}" data-v="${i}" class="${st.self[q.id]===i?'on':''}">${i}</button>`;
+   fb.innerHTML=`<div class="ans"><h4>الإجابة النموذجية</h4><div class="${q.qr?'quran':''}">${q.model}</div></div><div class="sg"><span>تقييم ولي الأمر/المعلم:</span>${b}<span>من ${q.pts}</span></div>`}})}
+function result(){const r=totals(),pct=r.t/40,C=2*Math.PI*70;
+ const msg=r.pend?`بانتظار تقييم ${r.pend} ${r.pend>2&&r.pend<11?'أسئلة':'سؤال'} مقالية`:(pct>=.9?'ممتاز! أحسنت':pct>=.75?'جيد جدًا، استمر':pct>=.5?'جيد، راجع الأخطاء':'تحتاج إلى مراجعة الدروس');
+ const txt=`نتيجة ${SUBJ.name} – الصف الخامس\nالاسم: ${st.nm||'—'}${st.cl?' | الصف: '+st.cl:''}\nالدرجة: ${ar(r.t)} من 40${r.pend?` (لم يُقيَّم ${r.pend} من الأسئلة المقالية بعد)`:''}\nالتصحيح التلقائي: ${ar(r.a)} من ${ar(r.am)}`;
+ $('#result').innerHTML=`<div class="card res"><div style="font-weight:700">${esc(st.nm||'نتيجتك')}</div>
+ <div class="ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="none" stroke="var(--soft)" stroke-width="14"/><circle cx="80" cy="80" r="70" fill="none" stroke="var(--c)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" style="transition:stroke-dashoffset .8s"/></svg><div><strong>${ar(r.t)}</strong><em>من 40</em></div></div>
+ <div style="font-weight:700;font-size:19px">${msg}</div>
+ <div class="split"><span>تصحيح تلقائي: ${ar(r.a)} / ${ar(r.am)}</span><span>أسئلة مقالية: ${ar(r.s)} / ${ar(r.sm)}</span></div>
+ <div class="acts"><a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">إرسال النتيجة واتساب</a><button class="btn alt" type="button" id="cp">نسخ النتيجة</button><button class="btn alt" type="button" id="rs">إعادة الاختبار</button></div>
+ <div class="warn" id="cpm"></div></div>`;
+ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('#cpm').textContent='تم النسخ'}catch(e){$('#cpm').textContent='تعذّر النسخ'}};
+ $('#rs').onclick=()=>{st={a:{},self:{},done:false,nm:st.nm,cl:st.cl};save();location.reload()};
+ $('#sub').textContent='عرض النتيجة';$('#pt').textContent=`الدرجة الحالية: ${ar(r.t)} من 40`;$('#pb').style.width=(pct*100)+'%'}
+F.addEventListener('input',()=>{if(st.done)return;read();save();prog()});
+F.addEventListener('change',()=>{if(st.done)return;read();save();prog()});
+['#nm','#cl'].forEach(s=>$(s).addEventListener('input',()=>{st.nm=$('#nm').value;st.cl=$('#cl').value;save()}));
+F.addEventListener('submit',e=>e.preventDefault());
+F.addEventListener('click',e=>{const b=e.target.closest('.sg button');if(!b)return;st.self[b.dataset.q]=+b.dataset.v;save();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));result()});
+function finish(){st.done=true;save();mark();result();$('#result').scrollIntoView({behavior:'smooth'})}
+$('#sub').onclick=()=>{if(st.done){$('#result').scrollIntoView({behavior:'smooth'});return}
+ read();const left=Q.length-Q.filter(answered).length;
+ $('#mtx').textContent=(st.nm.trim()?'':'لم تكتب اسمك بعد. ')+(left?`بقي ${left} من الأسئلة بلا إجابة. `:'')+'هل تريد تسليم الإجابات؟ لن تستطيع تعديلها بعد التسليم.';
+ $('#mdl').classList.add('on');$('#myes').focus()};
+$('#myes').onclick=()=>{$('#mdl').classList.remove('on');finish()};
+$('#mno').onclick=()=>$('#mdl').classList.remove('on');
+fill();prog();if(st.done){mark();result()}
+
+}
+function route(){const k=location.hash.slice(1);scrollTo(0,0);
+ if(EX[k]){document.body.classList.remove('home');start(k)}
+ else{document.body.classList.add('home');root.style.setProperty('--c','#1d3a5f');root.style.setProperty('--cd','#132943');document.title='امتحانات الصف الخامس';app.innerHTML=`<header><div class="wrap"><small>نماذج امتحانات تجريبية · الفصل الدراسي الأول</small><h1>امتحانات الصف الخامس</h1>
+<div class="meta"><span>4 مواد</span><span>40 درجة لكل مادة</span><span>تصحيح فوري</span></div></div></header>
+<main class="wrap"><p class="intro card">اختر المادة لبدء الامتحان. تُحفظ إجاباتك على هذا الجهاز، ويمكنك الرجوع لأي مادة في أي وقت.</p><div class="subs">${Object.entries(EX).map(([k,e])=>{const s=stat(k);return `<a class="sub" href="#${k}" style="--c:${e.c};--cd:${e.cd}"><span class="dot"></span><span class="sn">${e.name}</span><span class="ss">${s}</span><span class="go">ابدأ ←</span></a>`}).join('')}</div>
+<footer>بعد التسليم تظهر الإجابات النموذجية والدرجة من 40، ويمكن إرسال النتيجة عبر واتساب.</footer></main>`}}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
